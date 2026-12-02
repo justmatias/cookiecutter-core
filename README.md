@@ -36,4 +36,5 @@ A production-ready Cookiecutter template for modern Python projects with Ruff, P
 *   **Poetry/UV** friendly structure (uses `pyproject.toml`).
 *   **Ruff, Pylint, MyPy** configured.
 *   **poethepoet** task runner configured.
+*   **rulepack** runs the [mstack](https://github.com/justmatias/mstack) rule checks through pre-commit.
 

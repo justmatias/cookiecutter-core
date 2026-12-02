@@ -1,5 +1,3 @@
-"""Dependency injection configuration for the application."""
-
 import inject
 
 from .config import InjectionConfig
