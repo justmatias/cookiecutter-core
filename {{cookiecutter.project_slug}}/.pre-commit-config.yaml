@@ -34,6 +34,12 @@ repos:
     hooks:
       - id: hookpin
 
+  - repo: https://github.com/justmatias/rulepack
+    rev: v0.19.0
+    hooks:
+      - id: rulepack-lint
+      - id: rulepack-rules
+
   - repo: https://github.com/pylint-dev/pylint
     rev: v4.0.6
     hooks:

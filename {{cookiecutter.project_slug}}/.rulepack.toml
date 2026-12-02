@@ -1,0 +1,6 @@
+# Run `rulepack packs lock` after changing a source, and commit rulepack.lock with it.
+packs = ["mstack/python-core", "mstack/testing"]
+
+[sources.mstack]
+git = "https://github.com/justmatias/mstack"
+ref = "v8.4.0"
