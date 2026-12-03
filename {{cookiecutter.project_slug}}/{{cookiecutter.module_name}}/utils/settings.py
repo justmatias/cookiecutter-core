@@ -40,6 +40,7 @@ def get_settings() -> AppSettings:
         overrides = {key: value for key, value in environments if value}
         logger.debug(f"Overriding factory values from .env: {list(overrides.keys())}")
 
+        # The process environment wins over a different ENVIRONMENT in .env.
         overrides["ENVIRONMENT"] = environment
         return AppSettingsFactory.build(**overrides)  # type: ignore[no-any-return]
 
