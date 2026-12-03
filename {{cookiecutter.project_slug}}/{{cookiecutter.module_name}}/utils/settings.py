@@ -3,7 +3,6 @@ from functools import lru_cache
 from typing import Literal
 
 from dotenv import dotenv_values, load_dotenv
-from polyfactory.factories.pydantic_factory import ModelFactory
 from pydantic import ValidationError
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -18,25 +17,30 @@ class AppSettings(BaseSettings):
         extra="ignore",
     )
 
-    ENVIRONMENT: Literal["testing", "production"] = "testing"
-
-
-class AppSettingsFactory(ModelFactory[AppSettings]):
-    __model__ = AppSettings
-    __use_defaults__ = True
+    ENVIRONMENT: Literal["testing", "production"] = "production"
 
 
 @lru_cache
 def get_settings() -> AppSettings:
     load_dotenv()
-    environment = os.getenv("ENVIRONMENT", "testing").lower()
+    environment = os.getenv("ENVIRONMENT", "production").lower()
 
     def load_test_settings() -> AppSettings:
+        # polyfactory is a development dependency, missing in production installs.
+        from polyfactory.factories.pydantic_factory import (  # pylint: disable=import-outside-toplevel
+            ModelFactory,
+        )
+
+        class AppSettingsFactory(ModelFactory[AppSettings]):
+            __model__ = AppSettings
+            __use_defaults__ = True
+
         logger.info("Loading test settings...")
         environments = dotenv_values(".env").items()
         overrides = {key: value for key, value in environments if value}
         logger.debug(f"Overriding factory values from .env: {list(overrides.keys())}")
 
+        overrides["ENVIRONMENT"] = environment
         return AppSettingsFactory.build(**overrides)  # type: ignore[no-any-return]
 
     def load_production_settings() -> AppSettings:  # pragma: no cover

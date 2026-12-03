@@ -36,6 +36,13 @@ jobs:
           git add -A
           git commit -q -m "chore: initial commit"
 
+      - name: Import generated project without development packages
+        working-directory: /tmp/generated/my-awesome-project
+        run: |
+          uv sync --no-dev
+          uv run --no-dev python -c "import my_awesome_project.utils"
+          uv run --no-dev python -c "import my_awesome_project.injections"
+
       - name: Install generated project dependencies
         working-directory: /tmp/generated/my-awesome-project
         run: uv sync --all-groups
