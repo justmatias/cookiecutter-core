@@ -16,6 +16,7 @@ requires-python = ">={{ cookiecutter.python_version }}"
 dependencies = [
   "inject>=5.3.0",
   "loguru>=0.7.3",
+  "polyfactory>=2.14.0",
   "pydantic>=2.12.4",
   "pydantic-settings>=2.12",
   "python-dotenv>=1.0",
@@ -35,7 +36,6 @@ dev = [
   "pytest>=9.0.2",
   "pytest-cov>=7.0.0",
   "pytest-recording>=0.13.4",
-  "polyfactory>=2.14.0",
 ]
 
 build = ["build>=1.0"]
